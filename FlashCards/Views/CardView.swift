@@ -1,9 +1,11 @@
 import SwiftUI
+import SwiftData
 
 struct CardView: View {
     @Environment(AppViewModel.self) private var vm
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
 
     let mode: CardMode
     let words: [Word]
@@ -32,11 +34,20 @@ struct CardView: View {
 
                     // Hint / Next button
                     if vm.isRevealed {
-                        Button("Следующая →") {
-                            advanceCard()
+                        HStack(spacing: 16) {
+                            Button("Следующая →") {
+                                advanceCard()
+                            }
+                            .font(AppTheme.inter(size: 17, weight: .semibold))
+                            .foregroundStyle(Color.appPrimary)
+
+                            Button("Выучил ✓") {
+                                vm.markAsLearned(context: context)
+                                resetCardState()
+                            }
+                            .font(AppTheme.inter(size: 17, weight: .semibold))
+                            .foregroundStyle(.green)
                         }
-                        .font(AppTheme.inter(size: 17, weight: .semibold))
-                        .foregroundStyle(Color.appPrimary)
                     } else {
                         Text("Нажмите, чтобы открыть")
                             .font(AppTheme.inter(size: 14))
@@ -111,6 +122,15 @@ struct CardView: View {
                     }
                 }
             }
+    }
+
+    private func resetCardState() {
+        dragOffset   = 0
+        cardRotation = 0
+        cardOpacity  = 0
+        withAnimation(.easeOut(duration: 0.2)) {
+            cardOpacity = 1
+        }
     }
 
     private func advanceCard(direction: CGFloat = -1) {

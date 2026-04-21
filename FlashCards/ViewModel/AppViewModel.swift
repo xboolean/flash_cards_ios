@@ -37,8 +37,8 @@ final class AppViewModel {
 
     func startSession(mode: CardMode, allWords: [Word]) {
         activeMode = mode
-        words = allWords
-        sessionQueue = allWords.shuffled()
+        words = allWords.filter { !$0.isLearned }
+        sessionQueue = words.shuffled()
         isRevealed = false
         resolvedMode = resolveMode(mode)
         currentWord = sessionQueue.first
@@ -48,6 +48,20 @@ final class AppViewModel {
         guard !sessionQueue.isEmpty else { return }
         sessionQueue.removeFirst()
         if sessionQueue.isEmpty {
+            sessionQueue = words.shuffled()
+        }
+        resolvedMode = resolveMode(activeMode)
+        isRevealed = false
+        currentWord = sessionQueue.first
+    }
+
+    func markAsLearned(context: ModelContext) {
+        guard let word = currentWord else { return }
+        word.isLearned = true
+        try? context.save()
+        words.removeAll { $0.id == word.id }
+        sessionQueue.removeAll { $0.id == word.id }
+        if sessionQueue.isEmpty, !words.isEmpty {
             sessionQueue = words.shuffled()
         }
         resolvedMode = resolveMode(activeMode)

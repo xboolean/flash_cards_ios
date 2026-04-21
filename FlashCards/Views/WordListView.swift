@@ -98,13 +98,30 @@ struct WordListView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(word.english)
                             .font(AppTheme.inter(size: 16, weight: .medium))
+                            .foregroundStyle(word.isLearned ? AppTheme.variant(scheme) : .primary)
                         Text(word.russian)
                             .font(AppTheme.inter(size: 14))
                             .foregroundStyle(AppTheme.variant(scheme))
                     }
                     Spacer()
+                    if word.isLearned {
+                        Image(systemName: "checkmark.seal.fill")
+                            .foregroundStyle(.green)
+                            .font(.system(size: 18))
+                    }
                 }
                 .listRowBackground(AppTheme.surface(scheme))
+                .swipeActions(edge: .leading) {
+                    if word.isLearned {
+                        Button {
+                            word.isLearned = false
+                            try? context.save()
+                        } label: {
+                            Label("Вернуть", systemImage: "arrow.uturn.left")
+                        }
+                        .tint(.orange)
+                    }
+                }
             }
             .onDelete { offsets in
                 let toDelete = offsets.map { filtered[$0] }
