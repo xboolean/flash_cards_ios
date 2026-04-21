@@ -1,0 +1,22 @@
+[
+  { "english": "apple",       "russian": "яблоко" },
+  { "english": "to run",      "russian": "бежать" },
+  { "english": "beautiful",   "russian": "красивый" },
+  { "english": "to read",     "russian": "читать" },
+  { "english": "house",       "russian": "дом" },
+  { "english": "to write",    "russian": "писать" },
+  { "english": "water",       "russian": "вода" },
+  { "english": "to speak",    "russian": "говорить" },
+  { "english": "friend",      "russian": "друг" },
+  { "english": "to think",    "russian": "думать" },
+  { "english": "time",        "russian": "время" },
+  { "english": "to know",     "russian": "знать" },
+  { "english": "book",        "russian": "книга" },
+  { "english": "to love",     "russian": "любить" },
+  { "english": "city",        "russian": "город" },
+  { "english": "to work",     "russian": "работать" },
+  { "english": "table",       "russian": "стол" },
+  { "english": "to eat",      "russian": "есть / кушать" },
+  { "english": "night",       "russian": "ночь" },
+  { "english": "to sleep",    "russian": "спать" }
+]
